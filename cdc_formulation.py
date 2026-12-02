@@ -11,9 +11,6 @@ import threading
 from functools import partial
 from gurobipy import nlfunc
 
-import graph_structure # for detecting bridges in power network graphs
-
-
 my_env = gp.Env(empty=True)
 my_env.setParam('OutputFlag', 0)
 my_env.start()
@@ -152,7 +149,7 @@ class QuadProblem:
 
 	def solve(self, mode='cdc', time_limit=200, **kwargs): # Formulates the model, storing it in self.model, and solves it
 		if mode is not None:
-			formulator = {'milp':self.formulate_milp, 'cdc':self.formulate_cdc, 'mixed':self.formulate_mixed, 'exact':self.formulate_exact,
+			formulator = {'milp':self.formulate_milp, 'cdc':self.formulate_cdc, 'compact':self.formulate_compact, 'exact':self.formulate_exact,
 				'nmdt':self.formulate_nmdt, 'dnmdt':self.formulate_dnmdt, 'gnb':self.formulate_gurobi_native_bilinear, 'gnp':self.formulate_gurobi_native_polar}[mode]
 			formulator(**kwargs)
 		if time_limit is None:
@@ -270,7 +267,7 @@ class QuadProblem:
 			print ('{*} Other Gurobi Status:', self.model.status)
 		return stats_per_iteration
 
-	def formulate_milp(self, cone_depth=8, helix_depth=4, interior_depth=4, concave_iterations=5, angle_precision=None):
+	def formulate_milp(self, cone_depth=8, max_depth=4, angle_precision=None):
 		m = gp.Model("Quad_cdc_"+self.name, env=my_env)
 		self.modelvars = {}
 		for variable in self.variables:
@@ -346,7 +343,7 @@ class QuadProblem:
 			m.addConstr(mus[0] + ang_min == gp.quicksum(ang_var[vv]*self.modelvars[vv] for vv in ang_var))
 			angle_ii = ang_max - ang_min
 			ii = 0 # depth
-			while (ii < helix_depth if angle_precision is None else angle_ii > angle_precision):
+			while (ii < max_depth if angle_precision is None else angle_ii > angle_precision):
 				ii += 1
 				etas.append(m.addVar(name='eta_%s_'%ii + helix))
 				zetas.append(m.addVar(name='zeta_%s_'%ii + helix, lb=-z_bound if ii < 2 else 0))
@@ -391,7 +388,7 @@ class QuadProblem:
 			m.addConstr(etas[0] == cc*gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var)-ss*gp.quicksum(x_var[vv]*self.modelvars[vv] for vv in x_var))
 			angle_ii = ang_max - ang_min
 			ii = 0 # depth
-			while (ii < helix_depth if angle_precision is None else angle_ii > angle_precision):
+			while (ii < max_depth if angle_precision is None else angle_ii > angle_precision):
 				ii += 1
 				etas.append(m.addVar(name='eta_%s_'%ii + cone))
 				zetas.append(m.addVar(name='zeta_%s_'%ii + cone, lb=-z_bound if ii < 2 else 0))
@@ -462,7 +459,7 @@ class QuadProblem:
 		# m.optimize()
 		self.model = m
 
-	def formulate_mixed(self, cone_depth=8, helix_depth=4, interior_depth=4, concave_iterations=5, angle_precision=None):
+	def formulate_compact(self, max_depth=4, angle_precision=None, lp_relax=False):
 		m = gp.Model("Quad_cdc_"+self.name, env=my_env)
 		self.modelvars = {}
 		for variable in self.variables:
@@ -515,12 +512,16 @@ class QuadProblem:
 			m.addConstr(mus[0] + ang_min == gp.quicksum(ang_var[vv]*self.modelvars[vv] for vv in ang_var))
 			angle_ii = ang_max - ang_min
 			ii = 0 # depth
-			while (ii < helix_depth if angle_precision is None else angle_ii > angle_precision):
+			while (ii < max_depth if angle_precision is None else angle_ii > angle_precision):
 				ii += 1
 				etas.append(m.addVar(name='eta_%s_'%ii + helix))
 				zetas.append(m.addVar(name='zeta_%s_'%ii + helix, lb=-z_bound if ii < 2 else 0))
 				mus.append(m.addVar(name='mu_%s_'%ii + helix, lb=0))
-				binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, vtype = GRB.BINARY))
+				if lp_relax:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, lb=0, ub=1))
+				else:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, vtype = GRB.BINARY))
+
 				binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
 				self.modelvars['binary_%s_helix_'%ii + helix] = binaries[-1]
 				angle_ii = angle_ii/2
@@ -563,11 +564,15 @@ class QuadProblem:
 			m.addConstr(etas[0] == cc*gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var)-ss*gp.quicksum(x_var[vv]*self.modelvars[vv] for vv in x_var))
 			angle_ii = ang_max - ang_min
 			ii = 0 # depth
-			while (ii < helix_depth if angle_precision is None else angle_ii > angle_precision):
+			while (ii < max_depth if angle_precision is None else angle_ii > angle_precision):
 				ii += 1
 				etas.append(m.addVar(name='eta_%s_'%ii + cone))
 				zetas.append(m.addVar(name='zeta_%s_'%ii + cone, lb=-z_bound if ii < 2 else 0))
-				binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, vtype = GRB.BINARY))
+
+				if lp_relax:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, lb=0, ub=1))
+				else:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, vtype = GRB.BINARY))
 				binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
 				angle_ii = angle_ii/2
 				cc = math.cos(angle_ii)
@@ -584,39 +589,39 @@ class QuadProblem:
 			m.addConstr(cc*etas[-1] <= ss*zetas[-1])
 			# self.modelvars[cone] = [zetas, etas, binaries]
 
-		# for expo in self.exponentials:
-		# 	x_var, y_var = self.exponentials[expo]
-		# 	zetas = [m.addVar(name='zeta_0_' + expo, lb=0, ub=1)]
-		# 	etas = [m.addVar(name='eta_0_' + expo, lb=1, ub=3)]
-		# 	binaries = []
-		# 	m.addConstr(zetas[0] == gp.quicksum(x_var[vv]*self.modelvars[vv] for vv in x_var))
-		# 	m.addConstr(etas[0] == gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var))
-		# 	for ii in range(1, helix_depth+1):
-		# 		m_constant = 10
-		# 		zetas.append(m.addVar(name='zeta_%s_'%ii + expo, ub=0.5**ii))
-		# 		etas.append(m.addVar(name='eta_%s_'%ii + expo))
-		# 		binaries.append(m.addVar(name='binary_%s_expo_'%ii + expo, vtype = GRB.BINARY))
-		# 		binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
-		# 		self.modelvars['binary_%s_expo_'%ii + expo] = binaries[-1]
-		# 		m.addConstr(-m_constant*(1 - binaries[-1]) <= zetas[ii] - zetas[ii-1] + 0.5**ii)
-		# 		m.addConstr( zetas[ii] - zetas[ii-1] + 0.5**ii <= m_constant*(1 - binaries[-1]))
-		# 		m.addConstr(-m_constant*(1 - binaries[-1]) <= etas[ii] - math.exp(-0.5**ii)*etas[ii-1])
-		# 		m.addConstr( etas[ii] - math.exp(-0.5**ii)*etas[ii-1] <= m_constant*(1 - binaries[-1]))
-		# 		m.addConstr(-m_constant*binaries[-1] <= zetas[ii] - zetas[ii-1])
-		# 		m.addConstr( zetas[ii] - zetas[ii-1] <= m_constant*binaries[-1])
-		# 		m.addConstr(-m_constant*binaries[-1] <= etas[ii] - etas[ii-1])
-		# 		m.addConstr(etas[ii] - etas[ii-1] <= m_constant*binaries[-1])
-		# 	e_2_v = math.exp(0.5**(helix_depth))
-		# 	m.addConstr(etas[-1] - 1 <= (2**helix_depth)*(e_2_v - 1)*zetas[-1])
-		# 	m.addConstr(etas[-1] >= zetas[-1] + 1)
-		# 	m.addConstr(etas[-1] - e_2_v >= e_2_v*(zetas[-1] - 0.5**(helix_depth)))
+		for expo in self.exponentials:
+			x_var, y_var = self.exponentials[expo]
+			zetas = [m.addVar(name='zeta_0_' + expo, lb=0, ub=1)]
+			etas = [m.addVar(name='eta_0_' + expo, lb=1, ub=3)]
+			binaries = []
+			m.addConstr(zetas[0] == gp.quicksum(x_var[vv]*self.modelvars[vv] for vv in x_var))
+			m.addConstr(etas[0] == gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var))
+			for ii in range(1, max_depth+1):
+				m_constant = 10
+				zetas.append(m.addVar(name='zeta_%s_'%ii + expo, ub=0.5**ii))
+				etas.append(m.addVar(name='eta_%s_'%ii + expo))
+				binaries.append(m.addVar(name='binary_%s_expo_'%ii + expo, vtype = GRB.BINARY))
+				binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
+				self.modelvars['binary_%s_expo_'%ii + expo] = binaries[-1]
+				m.addConstr(-m_constant*(1 - binaries[-1]) <= zetas[ii] - zetas[ii-1] + 0.5**ii)
+				m.addConstr( zetas[ii] - zetas[ii-1] + 0.5**ii <= m_constant*(1 - binaries[-1]))
+				m.addConstr(-m_constant*(1 - binaries[-1]) <= etas[ii] - math.exp(-0.5**ii)*etas[ii-1])
+				m.addConstr( etas[ii] - math.exp(-0.5**ii)*etas[ii-1] <= m_constant*(1 - binaries[-1]))
+				m.addConstr(-m_constant*binaries[-1] <= zetas[ii] - zetas[ii-1])
+				m.addConstr( zetas[ii] - zetas[ii-1] <= m_constant*binaries[-1])
+				m.addConstr(-m_constant*binaries[-1] <= etas[ii] - etas[ii-1])
+				m.addConstr(etas[ii] - etas[ii-1] <= m_constant*binaries[-1])
+			e_2_v = math.exp(0.5**(max_depth))
+			m.addConstr(etas[-1] - 1 <= (2**max_depth)*(e_2_v - 1)*zetas[-1])
+			m.addConstr(etas[-1] >= zetas[-1] + 1)
+			m.addConstr(etas[-1] - e_2_v >= e_2_v*(zetas[-1] - 0.5**(max_depth)))
 
 		m.setParam('BarHomogeneous', 1)
 		
 		self.model = m
 		# m.optimize()
 
-	def formulate_cdc(self, cone_depth=8, helix_depth=4, interior_depth=4, concave_iterations=5, angle_precision=None):
+	def formulate_cdc(self, max_depth=4, angle_precision=None, lp_relax=False):
 		m = gp.Model("Quad_cdc_"+self.name, env=my_env)
 		self.modelvars = {}
 		for variable in self.variables:
@@ -664,38 +669,42 @@ class QuadProblem:
 			zeta = m.addVar(name='zeta_0_' + helix, lb=-z_bound)
 			mu = m.addVar(name='mu_0_' + helix, lb = ang_min, ub = ang_max)
 			z_variable = m.addVar(name='zvar_0_' + helix, ub = z_bound)
-			weights_interior = [[m.addVar(name="weight_interior_%s_%s_"%(ii,jj) + helix, ub=1) for jj in range(4)] for ii in range(2**helix_depth)]
-			weights = [[m.addVar(name="weight_shared_%s_%s_"%(ii,jj) + helix, ub=1) for jj in range(3)] for ii in range(2**helix_depth+1)]
+			weights_interior = [[m.addVar(name="weight_interior_%s_%s_"%(ii,jj) + helix, ub=1) for jj in range(4)] for ii in range(2**max_depth)]
+			weights = [[m.addVar(name="weight_shared_%s_%s_"%(ii,jj) + helix, ub=1) for jj in range(3)] for ii in range(2**max_depth+1)]
 			binaries = []
 			angle_total = ang_max - ang_min
-			cc = math.cos(angle_total/(2**(helix_depth+1)))
+			cc = math.cos(angle_total/(2**(max_depth+1)))
 			interior_points = [ # The points in only one polyhedron
-			[(math.cos(ang_min+angle_total*ii/(2**helix_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))*z_bound, z_bound, ang_min+angle_total*(ii+1)/(2**helix_depth)),
-			(math.cos(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound, z_bound, ang_min+angle_total*(ii+1)/(2**helix_depth)),
-			(math.cos(ang_min+angle_total*(ii+1)/(2**helix_depth))*z_bound, math.sin(ang_min+angle_total*(ii+1)/(2**helix_depth))*z_bound, z_bound, ang_min+angle_total*ii/(2**helix_depth)),
-			(math.cos(ang_min+angle_total*(ii+1)/(2**helix_depth))/cc*z_bound, math.sin(ang_min+angle_total*(ii+1)/(2**helix_depth))/cc*z_bound, z_bound, ang_min+angle_total*ii/(2**helix_depth))]
-			for ii in range(2**helix_depth)]
+			[(math.cos(ang_min+angle_total*ii/(2**max_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))*z_bound, z_bound, ang_min+angle_total*(ii+1)/(2**max_depth)),
+			(math.cos(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound, z_bound, ang_min+angle_total*(ii+1)/(2**max_depth)),
+			(math.cos(ang_min+angle_total*(ii+1)/(2**max_depth))*z_bound, math.sin(ang_min+angle_total*(ii+1)/(2**max_depth))*z_bound, z_bound, ang_min+angle_total*ii/(2**max_depth)),
+			(math.cos(ang_min+angle_total*(ii+1)/(2**max_depth))/cc*z_bound, math.sin(ang_min+angle_total*(ii+1)/(2**max_depth))/cc*z_bound, z_bound, ang_min+angle_total*ii/(2**max_depth))]
+			for ii in range(2**max_depth)]
 			shared_points = [ # The points shared by two polyhedra
-			[(math.cos(ang_min+angle_total*ii/(2**helix_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))*z_bound, z_bound, ang_min+angle_total*ii/(2**helix_depth)),
-			(math.cos(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound, z_bound, ang_min+angle_total*ii/(2**helix_depth)),
-			(0, 0, 0, ang_min+angle_total*ii/(2**helix_depth))]
-			for ii in range(2**helix_depth + 1)]
-			for ii in range(helix_depth):
+			[(math.cos(ang_min+angle_total*ii/(2**max_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))*z_bound, z_bound, ang_min+angle_total*ii/(2**max_depth)),
+			(math.cos(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound, z_bound, ang_min+angle_total*ii/(2**max_depth)),
+			(0, 0, 0, ang_min+angle_total*ii/(2**max_depth))]
+			for ii in range(2**max_depth + 1)]
+			for ii in range(max_depth):
 				left_points = []
 				right_points = []
 				left_interior_points = []
 				right_interior_points = []
 				for jj in range(2**ii):
-					left_points += list(range(1 + jj*(2**(helix_depth-ii+1)) - 2**(helix_depth-ii-1), jj*(2**(helix_depth-ii+1)) + 2**(helix_depth-ii-1)))
-					left_interior_points += list(range(1 + jj*(2**(helix_depth-ii+1))-2**(helix_depth-ii-1)-1, jj*(2**(helix_depth-ii+1))+2**(helix_depth-ii-1)))
-					right_points += list(range(jj*(2**(helix_depth-ii+1)) + 2**(helix_depth-ii-1) + 1, (jj+1)*(2**(helix_depth-ii+1)) - 2**(helix_depth-ii-1) ))
-					right_interior_points += list(range(jj*(2**(helix_depth-ii+1))+2**(helix_depth-ii-1)+1 - 1, (jj+1)*(2**(helix_depth-ii+1))-2**(helix_depth-ii-1)))
-				left_points = [it for it in left_points if 0 <= it <= 2**helix_depth]
-				left_interior_points = [it for it in left_interior_points if 0 <= it < 2**helix_depth]
-				right_points = [it for it in right_points if 0 <= it <= 2**helix_depth]
-				right_interior_points = [it for it in right_interior_points if 0 <= it < 2**helix_depth]
+					left_points += list(range(1 + jj*(2**(max_depth-ii+1)) - 2**(max_depth-ii-1), jj*(2**(max_depth-ii+1)) + 2**(max_depth-ii-1)))
+					left_interior_points += list(range(1 + jj*(2**(max_depth-ii+1))-2**(max_depth-ii-1)-1, jj*(2**(max_depth-ii+1))+2**(max_depth-ii-1)))
+					right_points += list(range(jj*(2**(max_depth-ii+1)) + 2**(max_depth-ii-1) + 1, (jj+1)*(2**(max_depth-ii+1)) - 2**(max_depth-ii-1) ))
+					right_interior_points += list(range(jj*(2**(max_depth-ii+1))+2**(max_depth-ii-1)+1 - 1, (jj+1)*(2**(max_depth-ii+1))-2**(max_depth-ii-1)))
+				left_points = [it for it in left_points if 0 <= it <= 2**max_depth]
+				left_interior_points = [it for it in left_interior_points if 0 <= it < 2**max_depth]
+				right_points = [it for it in right_points if 0 <= it <= 2**max_depth]
+				right_interior_points = [it for it in right_interior_points if 0 <= it < 2**max_depth]
 				# print(left_points, right_points)
-				binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, vtype = GRB.BINARY))
+
+				if lp_relax:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, lb=0, ub=1))
+				else:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, vtype = GRB.BINARY))
 				m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in left_interior_points) + 
 						gp.quicksum(gp.quicksum(weights[jj][ii] for ii in range(len(weights[jj]))) for jj in left_points) <= binaries[-1])
 				m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in right_interior_points) + 
@@ -705,19 +714,19 @@ class QuadProblem:
 			m.addConstr(eta == gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var))
 			m.addConstr(mu == gp.quicksum(ang_var[vv]*self.modelvars[vv] for vv in ang_var))
 			m.addConstr(z_variable == gp.quicksum(z_var[vv]*self.modelvars[vv] for vv in z_var))
-			m.addConstr(zeta == gp.quicksum(gp.quicksum(shared_points[jj][ii][0]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**helix_depth+1)) + 
-			gp.quicksum(gp.quicksum(interior_points[jj][ii][0]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**helix_depth)))
-			m.addConstr(eta == gp.quicksum(gp.quicksum(shared_points[jj][ii][1]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**helix_depth+1)) + 
-			gp.quicksum(gp.quicksum(interior_points[jj][ii][1]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**helix_depth)))
-			m.addConstr(z_variable == gp.quicksum(gp.quicksum(shared_points[jj][ii][2]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**helix_depth+1)) + 
-			gp.quicksum(gp.quicksum(interior_points[jj][ii][2]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**helix_depth)))
-			m.addConstr(mu == gp.quicksum(gp.quicksum(shared_points[jj][ii][3]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**helix_depth+1)) + 
-			gp.quicksum(gp.quicksum(interior_points[jj][ii][3]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**helix_depth)))
-			#m.addConstr(eta == gp.quicksum(points_a[jj][1]*weights_a[jj] + points_b[jj][1]*weights_b[jj] for jj in range(2**helix_depth+1)))
-			#m.addConstr(z_variable == gp.quicksum(points_a[jj][2]*weights_a[jj] + points_b[jj][2]*weights_b[jj] for jj in range(2**helix_depth+1)))
-			#m.addConstr(mu == gp.quicksum(points_a[jj][3]*weights_a[jj] + points_b[jj][3]*weights_b[jj] for jj in range(2**helix_depth+1)))
-			m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**helix_depth)) +
-					gp.quicksum(gp.quicksum(weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**helix_depth+1)) == 1)
+			m.addConstr(zeta == gp.quicksum(gp.quicksum(shared_points[jj][ii][0]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**max_depth+1)) + 
+			gp.quicksum(gp.quicksum(interior_points[jj][ii][0]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**max_depth)))
+			m.addConstr(eta == gp.quicksum(gp.quicksum(shared_points[jj][ii][1]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**max_depth+1)) + 
+			gp.quicksum(gp.quicksum(interior_points[jj][ii][1]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**max_depth)))
+			m.addConstr(z_variable == gp.quicksum(gp.quicksum(shared_points[jj][ii][2]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**max_depth+1)) + 
+			gp.quicksum(gp.quicksum(interior_points[jj][ii][2]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**max_depth)))
+			m.addConstr(mu == gp.quicksum(gp.quicksum(shared_points[jj][ii][3]*weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**max_depth+1)) + 
+			gp.quicksum(gp.quicksum(interior_points[jj][ii][3]*weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**max_depth)))
+			#m.addConstr(eta == gp.quicksum(points_a[jj][1]*weights_a[jj] + points_b[jj][1]*weights_b[jj] for jj in range(2**max_depth+1)))
+			#m.addConstr(z_variable == gp.quicksum(points_a[jj][2]*weights_a[jj] + points_b[jj][2]*weights_b[jj] for jj in range(2**max_depth+1)))
+			#m.addConstr(mu == gp.quicksum(points_a[jj][3]*weights_a[jj] + points_b[jj][3]*weights_b[jj] for jj in range(2**max_depth+1)))
+			m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in range(2**max_depth)) +
+					gp.quicksum(gp.quicksum(weights[jj][ii] for ii in range(len(weights[jj]))) for jj in range(2**max_depth+1)) == 1)
 
 
 		# Add conical surface constraints by cdc construction
@@ -730,24 +739,27 @@ class QuadProblem:
 			eta = m.addVar(name='eta_' + cone, lb=-z_bound)
 			zeta = m.addVar(name='zeta_' + cone, lb=-z_bound)
 			weight_origin = m.addVar(name='origin_' + cone, ub=1)
-			# depth = ?(helix_depth, angle_precision)
-			points_a = [(math.cos(ang_min+angle_total*ii/(2**helix_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))*z_bound) for ii in range(2**helix_depth+1)]
-			cc = math.cos(angle_total/(2**(helix_depth+1)))
-			points_b = [(math.cos(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**helix_depth))/cc*z_bound) for ii in range(2**helix_depth+1)]
-			weights_a = [m.addVar(name="weight_a_%s_"%ii + cone, ub=1) for ii in range(2**helix_depth+1)]
-			weights_b = [m.addVar(name="weight_b_%s_"%ii + cone, ub=1) for ii in range(2**helix_depth+1)]
+			# depth = ?(max_depth, angle_precision)
+			points_a = [(math.cos(ang_min+angle_total*ii/(2**max_depth))*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))*z_bound) for ii in range(2**max_depth+1)]
+			cc = math.cos(angle_total/(2**(max_depth+1)))
+			points_b = [(math.cos(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound, math.sin(ang_min+angle_total*ii/(2**max_depth))/cc*z_bound) for ii in range(2**max_depth+1)]
+			weights_a = [m.addVar(name="weight_a_%s_"%ii + cone, ub=1) for ii in range(2**max_depth+1)]
+			weights_b = [m.addVar(name="weight_b_%s_"%ii + cone, ub=1) for ii in range(2**max_depth+1)]
 			binaries = []
 
-			for ii in range(helix_depth):
+			for ii in range(max_depth):
 				left_points = []
 				right_points = []
 				for jj in range(2**ii):
-					left_points += list(range(1 + jj*(2**(helix_depth-ii+1)) - 2**(helix_depth-ii-1), jj*(2**(helix_depth-ii+1)) + 2**(helix_depth-ii-1)))
-					right_points += list(range(jj*(2**(helix_depth-ii+1)) + 2**(helix_depth-ii-1) + 1, (jj+1)*(2**(helix_depth-ii+1)) - 2**(helix_depth-ii-1) ))
-				left_points = [it for it in left_points if 0 <= it <= 2**helix_depth]
-				right_points = [it for it in right_points if 0 <= it <= 2**helix_depth]
-				# print(left_points, right_points)
-				binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, vtype = GRB.BINARY))
+					left_points += list(range(1 + jj*(2**(max_depth-ii+1)) - 2**(max_depth-ii-1), jj*(2**(max_depth-ii+1)) + 2**(max_depth-ii-1)))
+					right_points += list(range(jj*(2**(max_depth-ii+1)) + 2**(max_depth-ii-1) + 1, (jj+1)*(2**(max_depth-ii+1)) - 2**(max_depth-ii-1) ))
+				left_points = [it for it in left_points if 0 <= it <= 2**max_depth]
+				right_points = [it for it in right_points if 0 <= it <= 2**max_depth]
+
+				if lp_relax:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, lb=0, ub=1))
+				else:
+					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, vtype = GRB.BINARY))
 				m.addConstr(gp.quicksum(weights_a[jj]+weights_b[jj] for jj in left_points) <= binaries[-1])
 				m.addConstr(gp.quicksum(weights_a[jj]+weights_b[jj] for jj in right_points) <= 1-binaries[-1])
 
@@ -755,9 +767,9 @@ class QuadProblem:
 			m.addConstr(zeta == gp.quicksum(x_var[vv]*self.modelvars[vv] for vv in x_var))
 			m.addConstr(eta == gp.quicksum(y_var[vv]*self.modelvars[vv] for vv in y_var))
 			m.addConstr(z_bound*(1-weight_origin) == gp.quicksum(z_var[vv]*self.modelvars[vv] for vv in z_var))
-			m.addConstr(zeta == gp.quicksum(points_a[jj][0]*weights_a[jj] + points_b[jj][0]*weights_b[jj] for jj in range(2**helix_depth+1)))
-			m.addConstr(eta == gp.quicksum(points_a[jj][1]*weights_a[jj] + points_b[jj][1]*weights_b[jj] for jj in range(2**helix_depth+1)))
-			m.addConstr(gp.quicksum(weights_a[jj] + weights_b[jj] for jj in range(2**helix_depth+1)) + weight_origin == 1)
+			m.addConstr(zeta == gp.quicksum(points_a[jj][0]*weights_a[jj] + points_b[jj][0]*weights_b[jj] for jj in range(2**max_depth+1)))
+			m.addConstr(eta == gp.quicksum(points_a[jj][1]*weights_a[jj] + points_b[jj][1]*weights_b[jj] for jj in range(2**max_depth+1)))
+			m.addConstr(gp.quicksum(weights_a[jj] + weights_b[jj] for jj in range(2**max_depth+1)) + weight_origin == 1)
 			# self.modelvars[cone] = [zetas, etas, binaries]
 
 		m.setParam('BarHomogeneous', 1)
