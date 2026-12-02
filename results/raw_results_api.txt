@@ -1,0 +1,773 @@
+Case  case3_lmbd__api
+3 nodes    3 generators &   3 branches
+
+############## Case case3_lmbd__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.072305 seconds on 2025-08-13 15:41:12
+Memory:  0.014138344        Nodes:  177.0
+
+############## Case case3_lmbd__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.251393 seconds on 2025-08-13 15:41:12
+Memory:  0.088196016        Nodes:  1044.0
+
+############## Case case3_lmbd__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 0.075624 seconds on 2025-08-13 15:41:13
+Memory:  0.015863048        Nodes:  314.0
+
+############## Case case3_lmbd__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 0.548470 seconds on 2025-08-13 15:41:13
+Memory:  0.230696224        Nodes:  2372.0
+
+############## Case case3_lmbd__api, MIP relaxation (compact), depth=8 #############
+{*} Status is "optimal"
+Finished in 0.103565 seconds on 2025-08-13 15:41:13
+Memory:  0.018161144        Nodes:  537.0
+
+############## Case case3_lmbd__api, MIP relaxation (CDC), depth=8 #############
+{*} Status is "optimal"
+Finished in 3.235363 seconds on 2025-08-13 15:41:16
+Memory:  0.271056536        Nodes:  2065.0
+
+############## Case case3_lmbd__api, MIP relaxation (compact), depth=9 #############
+{*} Status is "optimal"
+Finished in 0.109799 seconds on 2025-08-13 15:41:17
+Memory:  0.01881824        Nodes:  471.0
+
+############## Case case3_lmbd__api, MIP relaxation (CDC), depth=9 #############
+{*} Status is "optimal"
+Finished in 4.088445 seconds on 2025-08-13 15:41:21
+Memory:  0.742436704        Nodes:  4564.0
+
+Case  case30_ieee__api
+30 nodes    6 generators &   41 branches
+
+############## Case case30_ieee__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 1.214814 seconds on 2025-08-13 15:41:22
+Memory:  0.129220024        Nodes:  1163.0
+
+############## Case case30_ieee__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 27.271624 seconds on 2025-08-13 15:41:49
+Memory:  0.876138792        Nodes:  1020.0
+
+############## Case case30_ieee__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 6.549293 seconds on 2025-08-13 15:41:56
+Memory:  0.176183176        Nodes:  3937.0
+
+############## Case case30_ieee__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 65.919219 seconds on 2025-08-13 15:43:02
+Memory:  1.82358076        Nodes:  3240.0
+
+############## Case case30_ieee__api, MIP relaxation (compact), depth=8 #############
+{*} Status is "optimal"
+Finished in 51.719615 seconds on 2025-08-13 15:43:53
+Memory:  0.342058608        Nodes:  23736.0
+
+############## Case case30_ieee__api, MIP relaxation (CDC), depth=8 #############
+{*} Status is "optimal"
+Finished in 686.166897 seconds on 2025-08-13 15:55:20
+Memory:  7.740101496        Nodes:  21168.0
+
+############## Case case30_ieee__api, MIP relaxation (compact), depth=9 #############
+{*} Status is "optimal"
+Finished in 542.368854 seconds on 2025-08-13 16:04:22
+Memory:  1.66484972        Nodes:  221432.0
+
+############## Case case30_ieee__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3648.07 seconds
+Finished in 3649.413318 seconds on 2025-08-13 17:05:11
+Memory:  21.669709096        Nodes:  46264.0
+
+Case  case73_ieee_rts__api
+73 nodes    99 generators &   120 branches
+
+############## Case case73_ieee_rts__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 454.161771 seconds on 2025-08-13 17:12:46
+Memory:  1.716149136        Nodes:  316664.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3693.96 seconds
+Finished in 3694.465609 seconds on 2025-08-13 18:14:20
+Memory:  7.805172784        Nodes:  90706.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3608.30 seconds
+Finished in 3608.895227 seconds on 2025-08-13 19:14:29
+Memory:  2.16480004        Nodes:  771013.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3640.21 seconds
+Finished in 3641.304442 seconds on 2025-08-13 20:15:10
+Memory:  6.587559136        Nodes:  9699.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3614.82 seconds
+Finished in 3615.245543 seconds on 2025-08-13 21:15:26
+Memory:  1.79123644        Nodes:  480996.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3631.32 seconds
+Finished in 3633.132335 seconds on 2025-08-13 22:15:59
+Memory:  11.576432168        Nodes:  2390.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3615.62 seconds
+Finished in 3615.986636 seconds on 2025-08-13 23:16:15
+Memory:  1.747704608        Nodes:  281786.0
+
+############## Case case73_ieee_rts__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3877.81 seconds
+Finished in 3881.457809 seconds on 2025-08-14 00:20:56
+Memory:  27.64410108        Nodes:  772.0
+
+Case  case118_ieee__api
+118 nodes    54 generators &   186 branches
+
+############## Case case118_ieee__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3611.94 seconds
+Finished in 3612.249701 seconds on 2025-08-14 01:21:09
+Memory:  2.39547004        Nodes:  353149.0
+
+############## Case case118_ieee__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3684.92 seconds
+Finished in 3685.717837 seconds on 2025-08-14 02:22:34
+Memory:  6.157176296        Nodes:  20947.0
+
+############## Case case118_ieee__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3614.06 seconds
+Finished in 3614.404442 seconds on 2025-08-14 03:22:49
+Memory:  2.1313214        Nodes:  189203.0
+
+############## Case case118_ieee__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3648.47 seconds
+Finished in 3649.864758 seconds on 2025-08-14 04:23:39
+Memory:  10.351232992        Nodes:  4664.0
+
+############## Case case118_ieee__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3651.27 seconds
+Finished in 3651.591582 seconds on 2025-08-14 05:24:30
+Memory:  2.58784        Nodes:  117657.0
+
+############## Case case118_ieee__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3611.66 seconds
+Finished in 3614.438656 seconds on 2025-08-14 06:24:45
+Memory:  18.676507696        Nodes:  1207.0
+
+############## Case case118_ieee__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3626.59 seconds
+Finished in 3626.971912 seconds on 2025-08-14 07:25:12
+Memory:  2.36600264        Nodes:  77450.0
+
+############## Case case118_ieee__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3633.83 seconds
+Finished in 3639.738207 seconds on 2025-08-14 08:25:51
+Memory:  29.334448592        Nodes:  591.0
+
+Case  case197_snem__api
+197 nodes    35 generators &   286 branches
+
+############## Case case197_snem__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 307.630407 seconds on 2025-08-14 08:30:59
+Memory:  2.220599952        Nodes:  165110.0
+
+############## Case case197_snem__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 2995.060291 seconds on 2025-08-14 09:20:55
+Memory:  14.619284984        Nodes:  379159.0
+
+############## Case case197_snem__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 907.378649 seconds on 2025-08-14 09:36:02
+Memory:  3.008518712        Nodes:  573708.0
+
+############## Case case197_snem__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3611.06 seconds
+Finished in 3612.833813 seconds on 2025-08-14 10:36:15
+Memory:  13.851372376        Nodes:  32501.0
+
+############## Case case197_snem__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3603.96 seconds
+Finished in 3604.555360 seconds on 2025-08-14 11:36:19
+Memory:  4.295467856        Nodes:  486641.0
+
+############## Case case197_snem__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3712.92 seconds
+Finished in 3716.457828 seconds on 2025-08-14 12:38:16
+Memory:  23.478507432        Nodes:  5841.0
+
+############## Case case197_snem__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3626.00 seconds
+Finished in 3626.449025 seconds on 2025-08-14 13:38:42
+Memory:  2.343722216        Nodes:  128843.0
+
+############## Case case197_snem__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3629.40 seconds
+Finished in 3637.344003 seconds on 2025-08-14 14:39:20
+Memory:  36.75556504        Nodes:  2156.0
+
+Case  case162_ieee_dtc__api
+162 nodes    12 generators &   284 branches
+
+############## Case case162_ieee_dtc__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3612.87 seconds
+Finished in 3613.154627 seconds on 2025-08-14 15:39:34
+Memory:  2.455719944        Nodes:  70912.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3692.14 seconds
+Finished in 3693.165535 seconds on 2025-08-14 16:41:07
+Memory:  7.968864824        Nodes:  6273.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3671.92 seconds
+Finished in 3672.533423 seconds on 2025-08-14 17:42:20
+Memory:  2.143669384        Nodes:  33899.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 4327.65 seconds
+Finished in 4329.717466 seconds on 2025-08-14 18:54:30
+Memory:  13.743583888        Nodes:  676.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3677.39 seconds
+Finished in 3677.839867 seconds on 2025-08-14 19:55:48
+Memory:  1.917075328        Nodes:  20486.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 4002.63 seconds
+Finished in 4006.834531 seconds on 2025-08-14 21:02:34
+Memory:  16.349200352        Nodes:  41.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3715.30 seconds
+Finished in 3715.735266 seconds on 2025-08-14 22:04:30
+Memory:  2.09672808        Nodes:  10889.0
+
+############## Case case162_ieee_dtc__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3646.14 seconds
+Finished in 3655.193269 seconds on 2025-08-14 23:05:25
+Memory:  33.795539152        Nodes:  42.0
+
+Case  case240_pserc__api
+240 nodes    143 generators &   448 branches
+
+############## Case case240_pserc__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3673.67 seconds
+Finished in 3674.028024 seconds on 2025-08-15 00:06:40
+Memory:  2.950116056        Nodes:  76123.0
+
+############## Case case240_pserc__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3601.94 seconds
+Finished in 3603.403698 seconds on 2025-08-15 01:06:43
+Memory:  8.093480168        Nodes:  1639.0
+
+############## Case case240_pserc__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3720.13 seconds
+Finished in 3720.562338 seconds on 2025-08-15 02:08:44
+Memory:  2.254666784        Nodes:  24863.0
+
+############## Case case240_pserc__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 5317.44 seconds
+Finished in 5319.998071 seconds on 2025-08-15 03:37:24
+Memory:  6.766693496        Nodes:  21.0
+
+############## Case case240_pserc__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3671.08 seconds
+Finished in 3671.571050 seconds on 2025-08-15 04:38:35
+Memory:  2.636369704        Nodes:  28012.0
+
+############## Case case240_pserc__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3817.54 seconds
+Finished in 3822.812474 seconds on 2025-08-15 05:42:18
+Memory:  17.020708016        Nodes:  21.0
+
+############## Case case240_pserc__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3654.51 seconds
+Finished in 3655.022214 seconds on 2025-08-15 06:43:13
+Memory:  2.396306104        Nodes:  13272.0
+
+############## Case case240_pserc__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3688.31 seconds
+Finished in 3699.534899 seconds on 2025-08-15 07:44:53
+Memory:  15.05631632        Nodes:  6.0
+
+Case  case179_goc__api
+179 nodes    29 generators &   263 branches
+
+############## Case case179_goc__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3602.28 seconds
+Finished in 3602.747178 seconds on 2025-08-15 08:44:56
+Memory:  3.632879688        Nodes:  557680.0
+
+############## Case case179_goc__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3733.75 seconds
+Finished in 3734.850132 seconds on 2025-08-15 09:47:11
+Memory:  9.344151088        Nodes:  27875.0
+
+############## Case case179_goc__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3621.20 seconds
+Finished in 3621.613074 seconds on 2025-08-15 10:47:32
+Memory:  3.255171304        Nodes:  291055.0
+
+############## Case case179_goc__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3642.30 seconds
+Finished in 3644.089896 seconds on 2025-08-15 11:48:16
+Memory:  10.664871496        Nodes:  13137.0
+
+############## Case case179_goc__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3615.68 seconds
+Finished in 3616.106495 seconds on 2025-08-15 12:48:33
+Memory:  2.674431456        Nodes:  169298.0
+
+############## Case case179_goc__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3635.83 seconds
+Finished in 3639.231717 seconds on 2025-08-15 13:49:12
+Memory:  20.61168792        Nodes:  4646.0
+
+############## Case case179_goc__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3652.91 seconds
+Finished in 3653.392154 seconds on 2025-08-15 14:50:05
+Memory:  2.574721784        Nodes:  91642.0
+
+############## Case case179_goc__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3619.89 seconds
+Finished in 3627.212046 seconds on 2025-08-15 15:50:32
+Memory:  30.587730912        Nodes:  557.0
+
+Case  case89_pegase__api
+89 nodes    12 generators &   210 branches
+
+############## Case case89_pegase__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3610.77 seconds
+Finished in 3610.987393 seconds on 2025-08-15 16:50:44
+Memory:  1.727157112        Nodes:  87995.0
+
+############## Case case89_pegase__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3720.61 seconds
+Finished in 3721.372342 seconds on 2025-08-15 17:52:45
+Memory:  5.870814888        Nodes:  16013.0
+
+############## Case case89_pegase__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3665.19 seconds
+Finished in 3665.474347 seconds on 2025-08-15 18:53:51
+Memory:  1.95810276        Nodes:  50308.0
+
+############## Case case89_pegase__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3603.69 seconds
+Finished in 3605.298379 seconds on 2025-08-15 19:53:56
+Memory:  9.943444168        Nodes:  4127.0
+
+############## Case case89_pegase__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3615.14 seconds
+Finished in 3615.495596 seconds on 2025-08-15 20:54:12
+Memory:  1.642898384        Nodes:  24978.0
+
+############## Case case89_pegase__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3687.43 seconds
+Finished in 3690.572770 seconds on 2025-08-15 21:55:42
+Memory:  23.272261288        Nodes:  1358.0
+
+############## Case case89_pegase__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3642.60 seconds
+Finished in 3642.970470 seconds on 2025-08-15 22:56:25
+Memory:  1.422411968        Nodes:  14659.0
+
+############## Case case89_pegase__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3671.32 seconds
+Finished in 3678.116565 seconds on 2025-08-15 23:57:43
+Memory:  26.291023464        Nodes:  289.0
+
+Case  case24_ieee_rts__api
+24 nodes    33 generators &   38 branches
+
+############## Case case24_ieee_rts__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 236.056205 seconds on 2025-08-16 00:01:40
+Memory:  1.444480088        Nodes:  283818.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 330.703418 seconds on 2025-08-16 00:07:10
+Memory:  2.802284768        Nodes:  110461.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3601.85 seconds
+Finished in 3603.476533 seconds on 2025-08-16 01:07:14
+Memory:  1.141321952        Nodes:  2107381.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 2376.358888 seconds on 2025-08-16 01:46:50
+Memory:  7.23605784        Nodes:  475074.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3601.02 seconds
+Finished in 3601.908360 seconds on 2025-08-16 02:46:52
+Memory:  1.22835612        Nodes:  1315160.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3609.53 seconds
+Finished in 3610.444685 seconds on 2025-08-16 03:47:02
+Memory:  9.732628424        Nodes:  134966.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3604.27 seconds
+Finished in 3604.923138 seconds on 2025-08-16 04:47:07
+Memory:  0.929874672        Nodes:  952095.0
+
+############## Case case24_ieee_rts__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3689.06 seconds
+Finished in 3690.419759 seconds on 2025-08-16 05:48:38
+Memory:  9.517140696        Nodes:  19972.0
+
+Case  case30_as__api
+30 nodes    6 generators &   41 branches
+
+############## Case case30_as__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 3.283576 seconds on 2025-08-16 05:48:41
+Memory:  0.138933536        Nodes:  1135.0
+
+############## Case case30_as__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 25.561365 seconds on 2025-08-16 05:49:07
+Memory:  1.075210088        Nodes:  6839.0
+
+############## Case case30_as__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 227.168380 seconds on 2025-08-16 05:52:54
+Memory:  0.69738236        Nodes:  271164.0
+
+############## Case case30_as__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 1660.019801 seconds on 2025-08-16 06:20:34
+Memory:  6.52101976        Nodes:  372169.0
+
+############## Case case30_as__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3600.78 seconds
+Finished in 3603.072037 seconds on 2025-08-16 07:20:37
+Memory:  1.183652656        Nodes:  2875802.0
+
+############## Case case30_as__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3608.46 seconds
+Finished in 3609.770975 seconds on 2025-08-16 08:20:47
+Memory:  11.694249312        Nodes:  238922.0
+
+############## Case case30_as__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3602.85 seconds
+Finished in 3604.109206 seconds on 2025-08-16 09:20:51
+Memory:  0.928218576        Nodes:  1603455.0
+
+############## Case case30_as__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3669.38 seconds
+Finished in 3671.094087 seconds on 2025-08-16 10:22:02
+Memory:  11.916055592        Nodes:  31455.0
+
+Case  case200_activ__api
+200 nodes    38 generators &   245 branches
+
+############## Case case200_activ__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 24.428455 seconds on 2025-08-16 10:22:27
+Memory:  0.847047776        Nodes:  487.0
+
+############## Case case200_activ__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 70.713702 seconds on 2025-08-16 10:23:37
+Memory:  3.707768296        Nodes:  712.0
+
+############## Case case200_activ__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 44.898707 seconds on 2025-08-16 10:24:22
+Memory:  0.955112848        Nodes:  1344.0
+
+############## Case case200_activ__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 164.062075 seconds on 2025-08-16 10:27:06
+Memory:  6.779638768        Nodes:  415.0
+
+############## Case case200_activ__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3606.87 seconds
+Finished in 3607.267628 seconds on 2025-08-16 11:27:14
+Memory:  3.08298316        Nodes:  83686.0
+
+############## Case case200_activ__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3808.06 seconds
+Finished in 3811.798394 seconds on 2025-08-16 12:30:45
+Memory:  24.299158312        Nodes:  9200.0
+
+############## Case case200_activ__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3691.90 seconds
+Finished in 3692.388475 seconds on 2025-08-16 13:32:18
+Memory:  2.814624104        Nodes:  56470.0
+
+############## Case case200_activ__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3665.74 seconds
+Finished in 3673.931913 seconds on 2025-08-16 14:33:32
+Memory:  36.51037244        Nodes:  2194.0
+
+Case  case57_ieee__api
+57 nodes    7 generators &   80 branches
+
+############## Case case57_ieee__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3601.67 seconds
+Finished in 3602.706994 seconds on 2025-08-16 15:33:36
+Memory:  1.985126728        Nodes:  1446532.0
+
+############## Case case57_ieee__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3630.03 seconds
+Finished in 3630.583001 seconds on 2025-08-16 16:34:07
+Memory:  6.450827032        Nodes:  206477.0
+
+############## Case case57_ieee__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3611.21 seconds
+Finished in 3612.011655 seconds on 2025-08-16 17:34:19
+Memory:  1.497184888        Nodes:  530260.0
+
+############## Case case57_ieee__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3727.35 seconds
+Finished in 3728.161741 seconds on 2025-08-16 18:36:27
+Memory:  6.466583696        Nodes:  37073.0
+
+############## Case case57_ieee__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3600.49 seconds
+Finished in 3600.808379 seconds on 2025-08-16 19:36:28
+Memory:  1.3043076        Nodes:  308533.0
+
+############## Case case57_ieee__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3700.48 seconds
+Finished in 3701.779114 seconds on 2025-08-16 20:38:10
+Memory:  8.614193704        Nodes:  7531.0
+
+############## Case case57_ieee__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3619.16 seconds
+Finished in 3619.478447 seconds on 2025-08-16 21:38:29
+Memory:  1.385672208        Nodes:  242759.0
+
+############## Case case57_ieee__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3620.48 seconds
+Finished in 3623.110599 seconds on 2025-08-16 22:38:52
+Memory:  14.78127944        Nodes:  1597.0
+
+Case  case60_c__api
+60 nodes    23 generators &   88 branches
+
+############## Case case60_c__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 24.655572 seconds on 2025-08-16 22:39:17
+Memory:  0.41623868        Nodes:  17497.0
+
+############## Case case60_c__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 1196.518149 seconds on 2025-08-16 22:59:13
+Memory:  6.481090824        Nodes:  170667.0
+
+############## Case case60_c__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3603.25 seconds
+Finished in 3604.580384 seconds on 2025-08-16 23:59:18
+Memory:  2.12291796        Nodes:  1770136.0
+
+############## Case case60_c__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3624.62 seconds
+Finished in 3625.852626 seconds on 2025-08-17 00:59:44
+Memory:  7.324878736        Nodes:  169870.0
+
+############## Case case60_c__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3605.26 seconds
+Finished in 3605.925702 seconds on 2025-08-17 01:59:50
+Memory:  1.68948064        Nodes:  808281.0
+
+############## Case case60_c__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3671.89 seconds
+Finished in 3673.351362 seconds on 2025-08-17 03:01:03
+Memory:  8.14361796        Nodes:  23029.0
+
+############## Case case60_c__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3611.78 seconds
+Finished in 3612.207246 seconds on 2025-08-17 04:01:15
+Memory:  1.417216312        Nodes:  550197.0
+
+############## Case case60_c__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3666.20 seconds
+Finished in 3668.773049 seconds on 2025-08-17 05:02:24
+Memory:  13.345217632        Nodes:  4504.0
+
+Case  case39_epri__api
+39 nodes    10 generators &   46 branches
+
+############## Case case39_epri__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 15.989184 seconds on 2025-08-17 05:02:40
+Memory:  0.270490168        Nodes:  19515.0
+
+############## Case case39_epri__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 37.919294 seconds on 2025-08-17 05:03:18
+Memory:  1.348525976        Nodes:  8996.0
+
+############## Case case39_epri__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 86.013688 seconds on 2025-08-17 05:04:44
+Memory:  0.558590904        Nodes:  92483.0
+
+############## Case case39_epri__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 136.018471 seconds on 2025-08-17 05:07:00
+Memory:  3.669922144        Nodes:  17537.0
+
+############## Case case39_epri__api, MIP relaxation (compact), depth=8 #############
+{*} Status is "optimal"
+Finished in 707.973765 seconds on 2025-08-17 05:18:48
+Memory:  0.93980752        Nodes:  430291.0
+
+############## Case case39_epri__api, MIP relaxation (CDC), depth=8 #############
+{*} Status is "optimal"
+Finished in 3065.601136 seconds on 2025-08-17 06:09:54
+Memory:  14.756288928        Nodes:  195756.0
+
+############## Case case39_epri__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3602.56 seconds
+Finished in 3603.635210 seconds on 2025-08-17 07:09:58
+Memory:  1.2821956        Nodes:  1425520.0
+
+############## Case case39_epri__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after 3729.18 seconds
+Finished in 3731.086694 seconds on 2025-08-17 08:12:09
+Memory:  14.895879568        Nodes:  24510.0
+
+Case  case300_ieee__api
+300 nodes    69 generators &   411 branches
+
+############## Case case300_ieee__api, MIP relaxation (compact), depth=6 #############
+{!!} Stopped after 3613.18 seconds
+Finished in 3613.559223 seconds on 2025-08-17 09:12:22
+Memory:  3.154640952        Nodes:  64172.0
+
+############## Case case300_ieee__api, MIP relaxation (CDC), depth=6 #############
+{!!} Stopped after 3629.85 seconds
+Finished in 3631.390379 seconds on 2025-08-17 10:12:54
+Memory:  10.35831996        Nodes:  4593.0
+
+############## Case case300_ieee__api, MIP relaxation (compact), depth=7 #############
+{!!} Stopped after 3737.67 seconds
+Finished in 3738.177184 seconds on 2025-08-17 11:15:12
+Memory:  2.589576832        Nodes:  24809.0
+
+############## Case case300_ieee__api, MIP relaxation (CDC), depth=7 #############
+{!!} Stopped after 3682.94 seconds
+Finished in 3685.936604 seconds on 2025-08-17 12:16:38
+Memory:  17.934065976        Nodes:  936.0
+
+############## Case case300_ieee__api, MIP relaxation (compact), depth=8 #############
+{!!} Stopped after 3676.63 seconds
+Finished in 3677.298399 seconds on 2025-08-17 13:17:55
+Memory:  2.859928544        Nodes:  29412.0
+
+############## Case case300_ieee__api, MIP relaxation (CDC), depth=8 #############
+{!!} Stopped after 3603.74 seconds
+Finished in 3609.953712 seconds on 2025-08-17 14:18:05
+Memory:  44.700972208        Nodes:  615.0
+
+############## Case case300_ieee__api, MIP relaxation (compact), depth=9 #############
+{!!} Stopped after 3678.30 seconds
+Finished in 3679.920421 seconds on 2025-08-17 15:19:25
+Memory:  3.756055344        Nodes:  30788.0
+
+############## Case case300_ieee__api, MIP relaxation (CDC), depth=9 #############
+{!!} Stopped after ?????? seconds
+Killed
+Memory:  OUT_OF_MEMORY        Nodes:  0.0
+
+Case  case5_pjm__api
+5 nodes    5 generators &   6 branches
+
+############## Case case5_pjm__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.030723 seconds on 2025-08-18 02:46:21
+Memory:  0.00558596        Nodes:  0
+
+############## Case case5_pjm__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.095099 seconds on 2025-08-18 02:46:22
+Memory:  0.034371392        Nodes:  0
+
+############## Case case5_pjm__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 0.028067 seconds on 2025-08-18 02:46:22
+Memory:  0.006013368        Nodes:  0
+
+############## Case case5_pjm__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 0.139479 seconds on 2025-08-18 02:46:22
+Memory:  0.059965112        Nodes:  0
+
+############## Case case5_pjm__api, MIP relaxation (compact), depth=8 #############
+{*} Status is "optimal"
+Finished in 0.108061 seconds on 2025-08-18 02:46:22
+Memory:  0.019748168        Nodes:  80.0
+
+############## Case case5_pjm__api, MIP relaxation (CDC), depth=8 #############
+{*} Status is "optimal"
+Finished in 1.318562 seconds on 2025-08-18 02:46:23
+Memory:  0.383657624        Nodes:  612.0
+
+############## Case case5_pjm__api, MIP relaxation (compact), depth=9 #############
+{*} Status is "optimal"
+Finished in 0.268584 seconds on 2025-08-18 02:46:23
+Memory:  0.0352206        Nodes:  724.0
+
+############## Case case5_pjm__api, MIP relaxation (CDC), depth=9 #############
+{*} Status is "optimal"
+Finished in 12.894660 seconds on 2025-08-18 02:46:36
+Memory:  1.146366736        Nodes:  1194.0
+
+Case  case14_ieee__api
+14 nodes    5 generators &   20 branches
+
+############## Case case14_ieee__api, MIP relaxation (compact), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.113980 seconds on 2025-08-18 02:46:37
+Memory:  0.011043304        Nodes:  0
+
+############## Case case14_ieee__api, MIP relaxation (CDC), depth=6 #############
+{*} Status is "optimal"
+Finished in 0.478870 seconds on 2025-08-18 02:46:38
+Memory:  0.093691464        Nodes:  0
+
+############## Case case14_ieee__api, MIP relaxation (compact), depth=7 #############
+{*} Status is "optimal"
+Finished in 0.189274 seconds on 2025-08-18 02:46:38
+Memory:  0.01775892        Nodes:  0
+
+############## Case case14_ieee__api, MIP relaxation (CDC), depth=7 #############
+{*} Status is "optimal"
+Finished in 1.411462 seconds on 2025-08-18 02:46:39
+Memory:  0.223506456        Nodes:  0
+
+############## Case case14_ieee__api, MIP relaxation (compact), depth=8 #############
+{*} Status is "optimal"
+Finished in 16.314075 seconds on 2025-08-18 02:46:56
+Memory:  0.217847608        Nodes:  37889.0
+
+############## Case case14_ieee__api, MIP relaxation (CDC), depth=8 #############
+{*} Status is "optimal"
+Finished in 118.892098 seconds on 2025-08-18 02:48:54
+Memory:  2.226240752        Nodes:  6220.0
+
+############## Case case14_ieee__api, MIP relaxation (compact), depth=9 #############
+{*} Status is "optimal"
+Finished in 23.402761 seconds on 2025-08-18 02:49:18
+Memory:  0.336582928        Nodes:  40269.0
+
+############## Case case14_ieee__api, MIP relaxation (CDC), depth=9 #############
+{*} Status is "optimal"
+Finished in 481.247826 seconds on 2025-08-18 02:57:19
+Memory:  9.409029976        Nodes:  24545.0
