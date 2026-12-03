@@ -37,7 +37,7 @@ def generate_convex_hull(q, var1, var2, n_directions, params, mode):
 		points_y.append(formulation.modelvars[var2].X)
 	return points_x, points_y
 
-def generate_contour(q, var1, var2, n_directions, params, binary_names):
+def generate_contour(q, relaxation, var1, var2, n_directions, params, binary_names):
 	all_points = []
 	for jj in range(2**len(binary_names)):
 		print(jj)
@@ -49,7 +49,10 @@ def generate_contour(q, var1, var2, n_directions, params, binary_names):
 			weights = {var1: math.sin(angle), var2: math.cos(angle)}
 			formulation = cdc_formulation.QuadProblem('Contour_piece', q.variables, q.linear_ineq, q.cone_ineq, q.cone_outeq, q.helix_cones, weights, exponentials = q.exponentials)
 
-			formulation.formulate_mixed(**params)
+			if relaxation=='compact':
+				formulation.formulate_compact(**params)
+			elif relaxation=='cdc':
+				formulation.formulate_cdc(**params)
 			for binary in fixed_binaries:
 				formulation.model.addConstr(formulation.modelvars[binary] == fixed_binaries[binary])
 			lp_results = formulation.solve(mode=None)
@@ -59,7 +62,7 @@ def generate_contour(q, var1, var2, n_directions, params, binary_names):
 		all_points.append((points_x, points_y))
 	return all_points
 	
-def generate_branching_pattern(q, var1, var2, n_directions, params, binary_names):
+def generate_branching_pattern(q, relaxation, var1, var2, n_directions, params, binary_names):
 	all_points = []
 	piece = 10 #int(random()*2**len(binary_names))
 	for jj in range(1+len(binary_names)):
@@ -73,7 +76,10 @@ def generate_branching_pattern(q, var1, var2, n_directions, params, binary_names
 			weights = {var1: math.sin(angle), var2: math.cos(angle)}
 			formulation = cdc_formulation.QuadProblem('Contour_piece', q.variables, q.linear_ineq, q.cone_ineq, q.cone_outeq, q.helix_cones, weights, exponentials = q.exponentials)
 
-			formulation.formulate_mixed(**params)
+			if relaxation=='compact':
+				formulation.formulate_compact(**params)
+			elif relaxation=='cdc':
+				formulation.formulate_cdc(**params)
 			for binary in fixed_binaries:
 				formulation.model.addConstr(formulation.modelvars[binary] == fixed_binaries[binary])
 			for binary in non_fixed_binaries:
@@ -114,17 +120,17 @@ def test_helix(mode):
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
 
 	for my_cone_depth in [2,3,4]:#[4,5,6]:
-		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"max_depth": my_cone_depth}, mode)
 		plt.plot(points_x, points_y)
 		plt.plot([math.pi*ii/100. for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		# plt.savefig('test_helix_hull_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
-		points_x, points_y = generate_points(quad, target1, target2, [-1, 7.3], [-1.4, 1.4], 2000, {"helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_points(quad, target1, target2, [-1, 7.3], [-1.4, 1.4], 2000, {"max_depth": my_cone_depth}, mode)
 		plt.scatter(points_x, points_y, s=2)
 		plt.plot([math.pi*ii/100. for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], c='r')
-		# plt.savefig('test_helix_depth%d'%my_cone_depth)
+		# plt.savefig('test_max_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
@@ -149,7 +155,7 @@ def test_nmdt(mode):
 		points_x, points_y = generate_points(quad, target1, target2, [-1.1, 1.6], [-1.1, 1.6], 2000, {"bilinear_depth": my_cone_depth}, mode)
 		plt.scatter(points_x, points_y, s=2)
 		plt.plot([ii/100. for ii in range(201)], [ii*ii/10000. for ii in range(201)], c='r')
-		# plt.savefig('test_helix_depth%d'%my_cone_depth)
+		# plt.savefig('test_max_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
@@ -162,17 +168,17 @@ def test_circle(mode):
 	quad = cdc_formulation.QuadProblem('Cone test', variables, {}, {}, cones, {}, {'constant_1': 1})
 
 	for my_cone_depth in [2,3,4]:
-		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"cone_depth": my_cone_depth, "helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"cone_depth": my_cone_depth, "max_depth": my_cone_depth}, mode)
 		plt.plot(points_x, points_y)
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		# plt.savefig('test_helix_hull_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
-		points_x, points_y = generate_points(quad, target1, target2, [-1.4, 1.4], [-1.4, 1.4], 2000, {"cone_depth": my_cone_depth, "helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_points(quad, target1, target2, [-1.4, 1.4], [-1.4, 1.4], 2000, {"cone_depth": my_cone_depth, "max_depth": my_cone_depth}, mode)
 		plt.scatter(points_x, points_y, s=2)
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], c='r')
-		# plt.savefig('test_helix_depth%d'%my_cone_depth)
+		# plt.savefig('test_max_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
@@ -188,17 +194,17 @@ def test_bilinear(mode):
 	quad = cdc_formulation.QuadProblem('Cone test', variables, lin_constraints, {}, {}, {}, {'constant_1': 1}, bilinear)
 
 	for my_cone_depth in [2,3,4]:
-		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"cone_depth": my_cone_depth, "helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_convex_hull(quad, target1, target2, 100, {"cone_depth": my_cone_depth, "max_depth": my_cone_depth}, mode)
 		plt.plot(points_x, points_y)
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		# plt.savefig('test_helix_hull_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
-		points_x, points_y = generate_points(quad, target1, target2, [-1.4, 1.4], [-1.4, 1.4], 2000, {"cone_depth": my_cone_depth, "helix_depth": my_cone_depth}, mode)
+		points_x, points_y = generate_points(quad, target1, target2, [-1.4, 1.4], [-1.4, 1.4], 2000, {"cone_depth": my_cone_depth, "max_depth": my_cone_depth}, mode)
 		plt.scatter(points_x, points_y, s=2)
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], c='r')
-		# plt.savefig('test_helix_depth%d'%my_cone_depth)
+		# plt.savefig('test_max_depth%d'%my_cone_depth)
 		plt.show()
 		plt.close()
 
@@ -211,17 +217,17 @@ def test_sine():
 	cones = {}
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
 	plt.style.use("seaborn-v0_8")
-	for helix_depth in [2,3,4]:
-		all_points = generate_contour(quad, target1, target2, 40, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
+	for max_depth in [2,3,4]:
+		all_points = generate_contour(quad, target1, target2, 40, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
 		for points_x, points_y in all_points:
 			plt.fill(points_x, points_y, facecolor='#AAAAFF', edgecolor='b', linewidth=1)
 		# plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		plt.plot([math.pi*ii/100. for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], 'k--', linewidth=1)
-		plt.savefig('test_sine_contour_%d'%helix_depth)
+		plt.savefig('test_sine_contour_%d'%max_depth)
 		# plt.show()
 		plt.close()
 
-def test_sine_branching():
+def test_sine_branching(relaxation='compact'):
 	linear_ineq = {}
 	variables = {'my_x': {}, 'my_y': {}, 'constant_1': {'lower': 1, 'upper': 1}, 'my_angle': {'lower': -2*math.pi, 'upper': 2*math.pi}}
 	target1 = 'my_angle'
@@ -230,13 +236,13 @@ def test_sine_branching():
 	cones = {}
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
 	plt.style.use("seaborn-v0_8")
-	for helix_depth in [4]:
-		all_points = generate_branching_pattern(quad, target1, target2, 400, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
-		contour_points = generate_contour(quad, target1, target2, 40, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
+	for max_depth in [4]:
+		all_points = generate_branching_pattern(quad, relaxation, target1, target2, 400, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
+		contour_points = generate_contour(quad, relaxation, target1, target2, 40, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
 		colours = '158BDDDDD'
 		cc = 0
 		for points_x, points_y in all_points:
-			plt.fill(points_x, points_y, facecolor='#'+colours[helix_depth-cc]*4+'FF', edgecolor='b', linewidth=0.5, alpha=0.5)
+			plt.fill(points_x, points_y, facecolor='#'+colours[max_depth-cc]*4+'FF', edgecolor='b', linewidth=0.5, alpha=0.5)
 			cc += 1
 		for points_x, points_y in contour_points:
 			plt.fill(points_x, points_y, facecolor='#FFBBBB', edgecolor='r', linewidth=0.5, alpha=0.7)
@@ -244,7 +250,7 @@ def test_sine_branching():
 		plt.fill(points_x, points_y, facecolor='#BBFFBB', edgecolor='g', linewidth=0.5, alpha=0.8)
 		# plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		plt.plot([math.pi*ii/100. for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], 'k--', linewidth=1)
-		# plt.savefig('test_sine_contour_%d'%helix_depth)
+		# plt.savefig('test_sine_contour_%d'%max_depth)
 		plt.show()
 		plt.close()
 
@@ -257,17 +263,17 @@ def test_circle_contour():
 	cones = {}
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
 	plt.style.use("seaborn-v0_8")
-	for helix_depth in [2,3,4]:
-		all_points = generate_contour(quad, target1, target2, 20, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
+	for max_depth in [2,3,4]:
+		all_points = generate_contour(quad, target1, target2, 20, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
 		for points_x, points_y in all_points:
 			plt.fill(points_x, points_y, facecolor='#AAAAFF', edgecolor='b', linewidth=1)
 		# plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)])
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], 'k--', linewidth=1)
-		plt.savefig('test_circle_contour_%d'%helix_depth)
+		plt.savefig('test_circle_contour_%d'%max_depth)
 		# plt.show()
 		plt.close()
 
-def test_circle_branching():
+def test_circle_branching(relaxation='compact'):
 	linear_ineq = {}
 	variables = {'my_x': {}, 'my_y': {}, 'constant_1': {'lower': 1, 'upper': 1}, 'my_angle': {'lower': -2*math.pi, 'upper': 2*math.pi}}
 	target1 = 'my_x'
@@ -276,9 +282,9 @@ def test_circle_branching():
 	cones = {}
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
 	plt.style.use("seaborn-v0_8")
-	for helix_depth in [4]:
-		all_points = generate_branching_pattern(quad, target1, target2, 400, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
-		contour_points = generate_contour(quad, target1, target2, 40, {"helix_depth": helix_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, helix_depth+1)])
+	for max_depth in [4]:
+		all_points = generate_branching_pattern(quad, relaxation, target1, target2, 400, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
+		contour_points = generate_contour(quad, relaxation, target1, target2, 40, {"max_depth": max_depth}, ['binary_%d_helix_helix1'%ii for ii in range(1, max_depth+1)])
 		colours = '158AC'
 		cc = 0
 		for points_x, points_y in all_points:
@@ -290,7 +296,7 @@ def test_circle_branching():
 		plt.fill(points_x, points_y, facecolor='#BBFFBB', edgecolor='g', linewidth=0.5, alpha=0.8)
 		plt.plot([math.cos(math.pi*ii/100.) for ii in range(201)], [math.sin(math.pi*ii/100.) for ii in range(201)], 'k--', linewidth=1)
 		plt.gca().set_aspect('equal', adjustable='box')
-		# plt.savefig('test_circle_contour_%d'%helix_depth)
+		# plt.savefig('test_circle_contour_%d'%max_depth)
 		plt.show()
 		plt.close()
 
@@ -304,9 +310,9 @@ def test_expo_branching():
 	expo1 = [{'my_x': 1}, {'my_y': 1, 'my_x':2}]
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1}, exponentials = {'expo1': expo1})
 	plt.style.use("seaborn-v0_8")
-	for helix_depth in [3]:
-		all_points = generate_branching_pattern(quad, target1, target2, 400, {"helix_depth": helix_depth}, ['binary_%d_expo_expo1'%ii for ii in range(1, helix_depth+1)])
-		contour_points = generate_contour(quad, target1, target2, 40, {"helix_depth": helix_depth}, ['binary_%d_expo_expo1'%ii for ii in range(1, helix_depth+1)])
+	for max_depth in [3]:
+		all_points = generate_branching_pattern(quad, target1, target2, 400, {"max_depth": max_depth}, ['binary_%d_expo_expo1'%ii for ii in range(1, max_depth+1)])
+		contour_points = generate_contour(quad, target1, target2, 40, {"max_depth": max_depth}, ['binary_%d_expo_expo1'%ii for ii in range(1, max_depth+1)])
 		colours = '158AC'
 		cc = 0
 		for points_x, points_y in all_points:
@@ -319,7 +325,7 @@ def test_expo_branching():
 		plt.plot([ii/200. for ii in range(201)], [math.exp(ii/200.)-ii/100. for ii in range(201)], 'k--', linewidth=1, label='$y=\\exp(x)-2x$')
 		plt.legend()
 		# plt.gca().set_aspect('equal', adjustable='box')
-		# plt.savefig('test_circle_contour_%d'%helix_depth)
+		# plt.savefig('test_circle_contour_%d'%max_depth)
 		plt.show()
 		plt.close()
 
@@ -331,7 +337,7 @@ def test_sine_error():
 	helix = {'helix1': [{'my_angle': 1}, {'constant_1': 1}, {'my_x': 1}, {'my_y': 1}, {'z_bound': 1, 'z_lower_bound': 1}]} # 'ang_max': 1, 'ang_min': -1, 
 	cones = {}
 	quad = cdc_formulation.QuadProblem('Helix_test', variables, {}, {}, {}, helix, {'constant_1': 1})
-	return {depth: generate_error(quad, 400, {"helix_depth": depth}) for depth in [3,4,5,6,7,8]}
+	return {depth: generate_error(quad, 400, {"max_depth": depth}) for depth in [3,4,5,6,7,8]}
 
 def error_regression(data):
 	from scipy.stats import linregress
@@ -367,12 +373,14 @@ def error_regression(data):
 if __name__ == '__main__':
 	# test_circle('cdc')
 	# test_circle_contour()
-	# test_helix('mixed')
-	# test_bilinear('mixed')
+	# test_helix('compact')
+	# test_bilinear('compact')
 	# test_nmdt('dnmdt')
 	# test_sine()
-	test_sine_branching()
-	# test_circle_branching()
+	# test_sine_branching('compact')
+	# test_sine_branching('cdc')
+	test_circle_branching()
+	test_circle_branching('cdc')
 	# test_expo_branching()
 	# res = test_sine_error()
 	# print(res)

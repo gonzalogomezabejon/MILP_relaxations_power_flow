@@ -59,6 +59,7 @@ class QuadProblem:
 		self.solution_data = None
 		self.bilinears = bilinears
 		self.exponentials = exponentials
+		self.modelvars = {}
 
 	def display(self):
 		print ("Quadratic Formulation of '%s':\n"%self.name)
@@ -702,9 +703,13 @@ class QuadProblem:
 				# print(left_points, right_points)
 
 				if lp_relax:
-					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, lb=0, ub=1))
+					binaries.append(m.addVar(name='binary_%s_helix_'%(ii+1) + helix, lb=0, ub=1))
 				else:
-					binaries.append(m.addVar(name='binary_%s_helix_'%ii + helix, vtype = GRB.BINARY))
+					binaries.append(m.addVar(name='binary_%s_helix_'%(ii+1) + helix, vtype = GRB.BINARY))
+					# print('Added variable ', 'binary_%s_helix_'%ii + helix)
+				binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
+				self.modelvars['binary_%s_helix_'%(ii+1) + helix] = binaries[-1]
+
 				m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in left_interior_points) + 
 						gp.quicksum(gp.quicksum(weights[jj][ii] for ii in range(len(weights[jj]))) for jj in left_points) <= binaries[-1])
 				m.addConstr(gp.quicksum(gp.quicksum(weights_interior[jj][ii] for ii in range(len(weights_interior[jj]))) for jj in right_interior_points) + 
@@ -757,9 +762,11 @@ class QuadProblem:
 				right_points = [it for it in right_points if 0 <= it <= 2**max_depth]
 
 				if lp_relax:
-					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, lb=0, ub=1))
+					binaries.append(m.addVar(name='binary_%s_cone_shell_'%(ii+1) + cone, lb=0, ub=1))
 				else:
-					binaries.append(m.addVar(name='binary_%s_helix_'%ii + cone, vtype = GRB.BINARY))
+					binaries.append(m.addVar(name='binary_%s_cone_shell_'%(ii+1) + cone, vtype = GRB.BINARY))
+				binaries[-1].setAttr(GRB.Attr.BranchPriority, -ii)
+				self.modelvars['binary_%s_cone_shell_'%(ii+1) + cone] = binaries[-1]
 				m.addConstr(gp.quicksum(weights_a[jj]+weights_b[jj] for jj in left_points) <= binaries[-1])
 				m.addConstr(gp.quicksum(weights_a[jj]+weights_b[jj] for jj in right_points) <= 1-binaries[-1])
 
